@@ -1,7 +1,103 @@
-import {useState} from 'react';
-const initial={studentName:'',rollNumber:'',email:'',category:'Classroom',location:'',description:''};
-export default function ComplaintForm({onSubmit}) { const [form,setForm]=useState(initial); const change=e=>setForm({...form,[e.target.name]:e.target.value}); return <form className="panel" onSubmit={async e=>{e.preventDefault();await onSubmit(form);setForm(initial);}}>
-<h2>Submit a complaint</h2><div className="formgrid">
-{[['studentName','Student Name','text'],['rollNumber','Roll Number','text'],['email','Email','email'],['location','Location','text']].map(([name,label,type])=><label key={name}>{label}<input required name={name} type={type} value={form[name]} onChange={change}/></label>)}
-<label>Category<select name="category" value={form.category} onChange={change}>{['Classroom','Laboratory','Library','Washroom','Electricity','Internet','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
-<label className="wide">Description<textarea required minLength="5" name="description" value={form.description} onChange={change}/></label></div><button className="primary">Submit Complaint</button></form>; }
+
+import { useState } from "react";
+
+export default function ComplaintForm({ onSubmit }) {
+  const [formData, setFormData] = useState({
+    studentName: "",
+    rollNumber: "",
+    department: "",
+    facility: "Classroom",
+    title: "",
+    description: "",
+    location: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
+  return (
+    <form className="complaint-form" onSubmit={handleSubmit}>
+      <h2>Show Complaint Form</h2>
+
+      <label>Student Name</label>
+      <input
+        name="studentName"
+        value={formData.studentName}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Roll Number</label>
+      <input
+        name="rollNumber"
+        value={formData.rollNumber}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Department</label>
+      <input
+        name="department"
+        value={formData.department}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Facility</label>
+      <select
+        name="facility"
+        value={formData.facility}
+        onChange={handleChange}
+      >
+        {[
+          "Classroom",
+          "Library",
+          "Hostel",
+          "Washroom",
+          "Laboratory",
+          "Canteen",
+          "Electricity",
+          "Water",
+          "Other",
+        ].map((facility) => (
+          <option key={facility}>{facility}</option>
+        ))}
+      </select>
+
+      <label>Complaint Title</label>
+      <input
+        name="title"
+        value={formData.title}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Description</label>
+      <textarea
+        name="description"
+        value={formData.description}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Location</label>
+      <input
+        name="location"
+        value={formData.location}
+        onChange={handleChange}
+        required
+      />
+
+      <button type="submit">Submit Complaint</button>
+    </form>
+  );
+}

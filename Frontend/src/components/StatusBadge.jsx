@@ -1,1 +1,8 @@
-export default function StatusBadge({status}) { return <span className={'badge '+status.toLowerCase().replace(' ','-')}>{status}</span>; }
+
+export default function StatusBadge({ status }) {
+  return (
+    <span className={`status-badge ${status.replace(" ", "-").toLowerCase()}`}>
+      {status}
+    </span>
+  );
+}

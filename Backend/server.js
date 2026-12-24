@@ -1,6 +1,29 @@
-require('dotenv').config();const express=require('express');const cors=require('cors');const connectDB=require('./config/db');
-const app=express();app.use(cors());app.use(express.json());
-app.get('/',(req,res)=>res.send('Campus Complaint API is running'));
-app.use('/api/complaints',require('./routes/complaint.routes'));app.use('/api/dashboard',require('./routes/dashboard.routes'));
-const PORT=process.env.PORT||5000;
-connectDB().then(()=>app.listen(PORT,()=>console.log(`Server running on port ${PORT}`))).catch(e=>{console.error('Database connection failed:',e.message);process.exit(1)});
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+require("dotenv").config();
+
+const complaintRoutes = require("./routes/complaint.routes");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/complaints", complaintRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Campus Facility Complaint Management API is running");
+});
+
+connectDB()
+  .then(() => {
+    console.log("MongoDB connected successfully");
+
+    app.listen(process.env.PORT || 5000, () => {
+      console.log("Server running on port 5000");
+    });
+  })
+  .catch((err) => {
+    console.error("MongoDB connection error:", err.message);
+  });

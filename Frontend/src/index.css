@@ -1,1 +1,38 @@
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#182238}nav{background:#172554;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav strong{font-size:23px}nav button{background:transparent;color:white;border:0;padding:10px 13px;cursor:pointer;border-radius:7px}nav button.active,nav button:hover{background:#334779}main{max-width:1100px;margin:30px auto;padding:0 18px;min-height:75vh}.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 16px #1b2c4b12;margin-bottom:20px}h1{margin-top:0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.stat{display:flex;flex-direction:column;gap:12px}.stat span{color:#64748b}.stat strong{font-size:32px;color:#1d4ed8}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.formgrid label{display:flex;flex-direction:column;gap:7px;font-weight:600}.wide{grid-column:1/-1}input,select,textarea{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:white;min-width:0}textarea{min-height:100px;resize:vertical}.primary{background:#2563eb;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer}.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.filters input{flex:1}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:750px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}td button,td select{margin:3px;font-size:13px}.danger{color:#b91c1c}.badge{padding:5px 9px;border-radius:20px;font-size:12px;background:#e2e8f0}.pending{background:#fef3c7}.in-progress{background:#dbeafe}.resolved{background:#dcfce7}.error{background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px}footer{text-align:center;padding:20px;color:#64748b}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+/* Reset CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+/* Buttons and Inputs */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* Form Elements */
+input,
+select,
+textarea {
+  outline: none;
+}
+
+/* Root */
+#root {
+  min-height: 100vh;
+}
