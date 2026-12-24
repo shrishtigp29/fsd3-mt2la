@@ -1,28 +1,29 @@
-# Campus Facility Complaint Management System
+# fsd3-mt2 — Campus Facility Complaint Management System
 
-## Project Overview
-A web application for managing campus facility complaints.
+## Requirements
+Node.js and MongoDB (local MongoDB service or MongoDB Atlas connection string).
 
-## Technologies Used
-- React.js
-- Vite
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+## Setup backend
+```bash
+cd backend
+npm install
+# copy .env.example to .env and set MONGO_URI
+npm run dev
+```
+Backend runs at http://localhost:5000.
 
-## Features
-- Submit complaints
-- View complaints
-- Search by roll number
-- Filter by category and status
-- Update complaint status
-- Delete complaints
-- Dashboard statistics
+## Setup frontend (open another terminal)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Vite prints the frontend URL (usually http://localhost:5173).
 
-## Project Structure
-- Frontend
-- Backend
+Set your student roll number in `frontend/src/App.jsx` footer before submission.
+Do not commit `.env` or `node_modules`.
 
-## Developed By
-Shrishti Gupta
+## API
+- POST/GET `/api/complaints`
+- GET/PUT/DELETE `/api/complaints/:id`
+- GET `/api/dashboard`

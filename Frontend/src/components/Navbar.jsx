@@ -1,0 +1,1 @@
+export default function Navbar({page,setPage}) { return <nav><strong>CampusCare</strong><div>{['Dashboard','Submit Complaint','All Complaints'].map(p=><button className={page===p?'active':''} key={p} onClick={()=>setPage(p)}>{p}</button>)}</div></nav>; }

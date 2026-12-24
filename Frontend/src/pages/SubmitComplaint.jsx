@@ -1,0 +1,1 @@
+import ComplaintForm from '../components/ComplaintForm.jsx'; export default function SubmitComplaint({onSubmit}) { return <ComplaintForm onSubmit={onSubmit}/>; }

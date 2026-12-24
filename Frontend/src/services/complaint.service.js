@@ -1,0 +1,6 @@
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+export async function getComplaints() { const r=await fetch(`${API}/complaints`); if(!r.ok) throw new Error('Could not load complaints'); return r.json(); }
+export async function createComplaint(data) { const r=await fetch(`${API}/complaints`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const d=await r.json(); if(!r.ok) throw new Error(d.message||'Submit failed'); return d; }
+export async function updateComplaint(id,data) { const r=await fetch(`${API}/complaints/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const d=await r.json(); if(!r.ok) throw new Error(d.message||'Update failed'); return d; }
+export async function deleteComplaint(id) { const r=await fetch(`${API}/complaints/${id}`,{method:'DELETE'}); if(!r.ok) throw new Error('Delete failed'); return r.json(); }
+export async function getDashboard() { const r=await fetch(`${API}/dashboard`); if(!r.ok) throw new Error('Dashboard unavailable'); return r.json(); }

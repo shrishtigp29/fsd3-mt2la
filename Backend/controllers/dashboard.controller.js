@@ -1,0 +1,2 @@
+const Complaint=require('../models/Complaint');
+exports.stats=async(req,res)=>{try{const [total,pending,inProgress,resolved]=await Promise.all([Complaint.countDocuments(),Complaint.countDocuments({status:'Pending'}),Complaint.countDocuments({status:'In Progress'}),Complaint.countDocuments({status:'Resolved'})]);res.json({total,pending,inProgress,resolved})}catch(e){res.status(500).json({message:e.message})}};

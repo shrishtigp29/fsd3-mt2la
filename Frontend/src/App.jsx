@@ -1,0 +1,10 @@
+import {useCallback,useEffect,useState} from 'react';
+import Navbar from './components/Navbar.jsx'; import Dashboard from './pages/Dashboard.jsx'; import SubmitComplaint from './pages/SubmitComplaint.jsx'; import Complaints from './pages/Complaints.jsx'; import ComplaintDetails from './pages/ComplaintDetails.jsx';
+import {getComplaints,createComplaint,updateComplaint,deleteComplaint,getDashboard} from './services/complaint.service.js';
+export default function App(){const [page,setPage]=useState('Dashboard'),[items,setItems]=useState([]),[stats,setStats]=useState({}),[selected,setSelected]=useState(null),[error,setError]=useState('');
+const refresh=useCallback(async()=>{try{setItems(await getComplaints());setStats(await getDashboard());setError('')}catch(e){setError(e.message+' — Check backend and MongoDB are running.')}},[]);
+useEffect(()=>{refresh()},[refresh]);
+const submit=async data=>{try{await createComplaint(data);await refresh();setPage('All Complaints');alert('Complaint submitted!')}catch(e){alert(e.message)}};
+const status=async(id,s)=>{try{await updateComplaint(id,{status:s});await refresh()}catch(e){alert(e.message)}};
+const remove=async id=>{if(confirm('Delete this complaint?')){try{await deleteComplaint(id);await refresh()}catch(e){alert(e.message)}}};
+return <><Navbar page={page} setPage={p=>{setSelected(null);setPage(p)}}/><main>{error&&<p className="error">{error}</p>}{page==='Dashboard'&&<Dashboard stats={stats}/ >}{page==='Submit Complaint'&&<SubmitComplaint onSubmit={submit}/ >}{page==='All Complaints'&&!selected&&<Complaints items={items} onStatus={status} onDelete={remove} onDetails={c=>setSelected(c)}/ >}{selected&&<ComplaintDetails complaint={selected} onBack={()=>setSelected(null)}/>}</main><footer>Name: Shrishti Gupta | Roll Number: ADD YOUR ROLL NUMBER</footer></>; }
